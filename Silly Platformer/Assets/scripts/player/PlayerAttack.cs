@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerAttack : MonoBehaviour
@@ -14,6 +15,13 @@ public class PlayerAttack : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (feet.IsTouchingLayers(LayerMask))
+        if (feet.IsTouchingLayers(LayerMask.GetMask("Enemy")))
+        {
+            Destroy(collision.gameObject);
+        }
+        else if (body.IsTouchingLayers(LayerMask.GetMask("Enemy")))
+        {
+            FindFirstObjectByType<LevelManager>().RestartScene();
+        }
     }
 }
